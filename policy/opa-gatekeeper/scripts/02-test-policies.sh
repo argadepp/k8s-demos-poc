@@ -6,9 +6,8 @@ TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"; kubectl delete namespace gatekeeper-test-outside --ignore-not-found --wait=false >/dev/null 2>&1 || true' EXIT
 
 kubectl get namespace "$NAMESPACE" >/dev/null 2>&1 || kubectl apply -f "$ROOT_DIR/manifests/00-namespace.yaml"
-for kind in k8srequiredlabels k8sapprovedrepositories; do
-  kubectl wait --for=condition=Established "crd/${kind}s.constraints.gatekeeper.sh" --timeout=90s 2>/dev/null || true
-done
+kubectl wait --for=condition=Established crd/k8srequiredlabels.constraints.gatekeeper.sh --timeout=120s
+kubectl wait --for=condition=Established crd/k8sapprovedrepositories.constraints.gatekeeper.sh --timeout=120s
 sleep 5
 
 make_pod() {
