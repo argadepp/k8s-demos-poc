@@ -1,0 +1,23 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-app-owner-labels
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: check-required-pod-labels
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - kyverno-poc
+      validate:
+        message: "Pods must have app and owner labels."
+        pattern:
+          metadata:
+            labels:
+              app: "?*"
+              owner: "?*"
