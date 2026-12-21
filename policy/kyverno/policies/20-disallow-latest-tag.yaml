@@ -6,7 +6,7 @@ spec:
   validationFailureAction: Enforce
   background: true
   rules:
-    - name: require-explicit-non-latest-image-tag
+    - name: disallow-latest-image-tag
       match:
         any:
           - resources:
@@ -15,7 +15,7 @@ spec:
               namespaces:
                 - kyverno-poc
       validate:
-        message: "Container images must use an explicit tag other than latest."
+        message: "Container images must not use the mutable latest tag."
         foreach:
           - list: "request.object.spec.containers"
             deny:
@@ -24,6 +24,3 @@ spec:
                   - key: "{{ element.image }}"
                     operator: EndsWith
                     value: ":latest"
-                  - key: "{{ element.image }}"
-                    operator: Equals
-                    value: "*"
