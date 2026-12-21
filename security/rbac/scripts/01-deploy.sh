@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT_DIR="$(cd "$(dirname "\${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONTEXT="$(kubectl config current-context)"
 [[ -n "$CONTEXT" ]] || { echo "No current context." >&2; exit 1; }
 echo "Current context: $CONTEXT"
