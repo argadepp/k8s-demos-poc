@@ -1,0 +1,28 @@
+apiVersion: templates.gatekeeper.sh/v1
+kind: ConstraintTemplate
+metadata:
+  name: k8sapprovedrepositories
+spec:
+  crd:
+    spec:
+      names:
+        kind: K8sApprovedRepositories
+      validation:
+        openAPIV3Schema:
+          type: object
+          properties:
+            registries:
+              type: array
+              items:
+                type: string
+  targets:
+    - target: admission.k8s.gatekeeper.sh
+      rego: |
+        package k8sapprovedrepositories
+
+        violation[{"msg": msg}] {
+          container := input.review.object.spec.containers[_]
+          approved := input.parameters.registries
+          not startswith(container.image, approved[_])
+          msg := sprintf("container image %q is not from an approved registry", [container.image])
+        }
