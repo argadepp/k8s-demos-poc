@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -uo pipefail
 NAMESPACE="rbac-poc"
-VIEWER="system:serviceaccount:\${NAMESPACE}:rbac-viewer"
-NODE_READER="system:serviceaccount:\${NAMESPACE}:rbac-node-reader"
+VIEWER="system:serviceaccount:${NAMESPACE}:rbac-viewer"
+NODE_READER="system:serviceaccount:${NAMESPACE}:rbac-node-reader"
 PASS=0
 FAIL=0
 kubectl get namespace "$NAMESPACE" >/dev/null 2>&1 || { echo "Run 01-deploy.sh first."; exit 1; }
