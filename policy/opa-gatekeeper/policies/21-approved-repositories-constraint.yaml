@@ -1,0 +1,15 @@
+apiVersion: constraints.gatekeeper.sh/v1beta1
+kind: K8sApprovedRepositories
+metadata:
+  name: approved-image-repositories
+spec:
+  enforcementAction: deny
+  match:
+    kinds:
+      - apiGroups: [""]
+        kinds: ["Pod"]
+    namespaces: ["gatekeeper-poc"]
+  parameters:
+    registries:
+      - "registry.k8s.io/"
+      - "ghcr.io/"
