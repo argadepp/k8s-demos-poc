@@ -20,9 +20,12 @@ spec:
       rego: |
         package k8sapprovedrepositories
 
+        approved_image(image) {
+          startswith(image, input.parameters.registries[_])
+        }
+
         violation[{"msg": msg}] {
           container := input.review.object.spec.containers[_]
-          approved := input.parameters.registries
-          not startswith(container.image, approved[_])
+          not approved_image(container.image)
           msg := sprintf("container image %q is not from an approved registry", [container.image])
         }
