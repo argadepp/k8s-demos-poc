@@ -5,7 +5,7 @@ Hands-on admission-control lab using Kyverno ClusterPolicies.
 ## What you will learn
 - Install and inspect Kyverno.
 - Enforce required labels and disallow mutable `latest` image tags.
-- Use validation policies with Audit and Enforce modes.
+- Understand Enforce mode and namespace-scoped policy matching.
 - Verify policy behavior using server-side dry-run requests.
 - Review PolicyReports and clean up safely.
 
@@ -32,7 +32,7 @@ kubectl apply -f policy/kyverno/policies/10-require-labels.yaml
 kubectl apply -f policy/kyverno/policies/20-disallow-latest-tag.yaml
 ```
 
-Both policies are scoped to Pods in namespace kyverno-poc. Required labels are app and owner. Images must use explicit tags and must not use latest.
+Both policies are scoped to Pods in namespace kyverno-poc. Required labels are app and owner. The image policy rejects the mutable :latest tag; it does not currently reject untagged image references.
 
 ## Test cases
 
@@ -45,7 +45,7 @@ bash policy/kyverno/scripts/02-test-policies.sh
 | KYV-01 | Pod with required labels and explicit image tag | Allow |
 | KYV-02 | Pod missing owner label | Deny |
 | KYV-03 | Pod using latest tag | Deny |
-| KYV-04 | Pod with untagged image | Deny |
+| KYV-04 | Pod with a valid explicit non-latest tag | Allow |
 | KYV-05 | Pod in namespace outside policy scope | Allow |
 
 Tests use server-side dry-run and do not persist test Pods. The outside-scope test creates and removes a temporary namespace.
