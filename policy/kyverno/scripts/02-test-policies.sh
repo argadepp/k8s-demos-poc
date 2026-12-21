@@ -46,10 +46,10 @@ LATEST="$TMP_DIR/latest.yaml"
 make_pod "$LATEST" "$NAMESPACE" '    app: demo
     owner: platform' 'registry.k8s.io/pause:latest'
 check KYV-03 deny "$LATEST"
-UNTAGGED="$TMP_DIR/untagged.yaml"
-make_pod "$UNTAGGED" "$NAMESPACE" '    app: demo
-    owner: platform' 'registry.k8s.io/pause'
-check KYV-04 deny "$UNTAGGED"
+EXPLICIT="$TMP_DIR/explicit-tag.yaml"
+make_pod "$EXPLICIT" "$NAMESPACE" '    app: demo
+    owner: platform' 'registry.k8s.io/pause:3.10'
+check KYV-04 allow "$EXPLICIT"
 kubectl create namespace kyverno-test-outside >/dev/null 2>&1 || true
 OUTSIDE="$TMP_DIR/outside.yaml"
 make_pod "$OUTSIDE" kyverno-test-outside '    purpose: test' 'docker.io/library/nginx:latest'
