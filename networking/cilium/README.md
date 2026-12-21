@@ -81,6 +81,8 @@ The script:
 
 **Important:** Cilium must be the CNI from cluster bootstrap. Do not install it over an existing Flannel-backed cluster. For the k3s cluster, Flannel and the built-in network-policy controller are disabled before Cilium is installed.
 
+**Kube-proxy-free bootstrap detail:** Because this lab disables kube-proxy, the setup script discovers the k3d server container IP and sets Helm values `k8sServiceHost` and `k8sServicePort=6443`. Cilium must use a directly reachable API endpoint during bootstrap rather than depending on the Kubernetes Service ClusterIP. This is required in kube-proxy-free installations; see the [official Cilium kube-proxy-free guide](https://docs.cilium.io/en/stable/network/kubernetes/kubeproxy-free/).
+
 ## 2. Verify cluster
 
 ```bash
