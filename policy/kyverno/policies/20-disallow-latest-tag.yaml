@@ -1,26 +1,25 @@
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
 metadata:
   name: disallow-latest-tag
 spec:
-  validationFailureAction: Enforce
-  background: true
-  rules:
-    - name: disallow-latest-image-tag
-      match:
-        any:
-          - resources:
-              kinds:
-                - Pod
-              namespaces:
-                - kyverno-poc
-      validate:
-        message: "Container images must not use the mutable latest tag."
-        foreach:
-          - list: "request.object.spec.containers"
-            deny:
-              conditions:
-                any:
-                  - key: "{{ element.image }}"
-                    operator: EndsWith
-                    value: ":latest"
+  validationActions:
+    - Deny
+  matchConstraints:
+    resourceRules:
+      - apiGroups:
+          - ""
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - pods
+  matchConditions:
+    - name: only-kyverno-poc-namespace
+      expression: object.metadata.namespace == "kyverno-poc"
+  validations:
+    - expression: >-
+        object.spec.containers.all(container, !container.image.endsWith(":latest"))
+      message: "Container images must not use the mutable latest tag."
