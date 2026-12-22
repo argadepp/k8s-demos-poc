@@ -21,6 +21,5 @@ spec:
       expression: object.metadata.namespace == "kyverno-poc"
   validations:
     - expression: >-
-        object.metadata.?labels.orValue({}).app.orValue("") != "" &&
-        object.metadata.?labels.orValue({}).owner.orValue("") != ""
+        ["app", "owner"].all(label, object.metadata.?labels[label].orValue("") != "")
       message: "Pods must have non-empty app and owner labels."
