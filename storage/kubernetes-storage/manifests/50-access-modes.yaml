@@ -1,0 +1,6 @@
+# Reference only — do not apply as a PVC.
+# Access mode support is determined by the provisioner/backend.
+# RWO: read-write mount by one node (multiple Pods on that node may be possible).
+# ROX: read-only mounts by many nodes, if supported.
+# RWX: read-write mounts by many nodes, if supported.
+# RWOP: single-Pod read-write mount; requires compatible CSI support.

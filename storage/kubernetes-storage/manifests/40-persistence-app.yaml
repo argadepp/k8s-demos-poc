@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: storage-writer
+  namespace: storage-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: storage-writer
+  template:
+    metadata:
+      labels:
+        app: storage-writer
+    spec:
+      containers:
+        - name: writer
+          image: busybox:1.36
+          command:
+            - /bin/sh
+            - -c
+            - |
+              if [ ! -f /data/marker.txt ]; then
+                echo "created-on-first-start: $(date -u +%FT%TZ)" > /data/marker.txt
+              fi
+              while true; do sleep 3600; done
+          volumeMounts:
+            - name: persistent-data
+              mountPath: /data
+      volumes:
+        - name: persistent-data
+          persistentVolumeClaim:
+            claimName: dynamic-demo-pvc
